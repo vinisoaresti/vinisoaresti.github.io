@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Política de Privacidade — InvestCadastro | Vini Soares</title>
+    <meta name="description" content="Política de Privacidade do aplicativo InvestCadastro, detalhando o uso da Google Drive API (escopo drive.file), segurança via Windows DPAPI e conformidade com a Política de Uso Limitado do Google.">
+    <meta name="google-site-verification" content="-KzqJRPvJw6DI2lzBTUrVDcxD6InhwbPFoCE9th5Ix4" />
+    <meta name="theme-color" content="#0a0a0f">
+
+    <!-- Favicon -->
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+    <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32x32.png">
+    <link rel="icon" type="image/png" sizes="16x16" href="assets/favicon-16x16.png">
+    <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
+    <link rel="shortcut icon" href="assets/favicon.ico">
+
+    <!-- Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+
+    <!-- Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Styles -->
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+    <!-- Animated Background -->
+    <div class="bg-animation">
+        <div class="orb"></div>
+        <div class="orb"></div>
+        <div class="orb"></div>
+    </div>
+
+    <!-- Navbar -->
+    <nav class="navbar scrolled" id="navbar">
+        <div class="navbar-inner">
+            <a href="index.html" class="nav-logo">&lt;VSTI/&gt;</a>
+            <ul class="nav-links" id="navLinks">
+                <li><a href="index.html#inicio">Início</a></li>
+                <li><a href="index.html#projetos">Projetos</a></li>
+                <li><a href="index.html#contato">Contato</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Privacy Policy Content -->
+    <main class="privacy-main">
+        <section class="privacy-section">
+            <div class="section-container">
+                <div class="section-header">
+                    <span class="section-label">// para clientes · documentação legal</span>
+                    <h1 class="section-title">Política de Privacidade — InvestCadastro</h1>
+                    <p class="section-subtitle">
+                        Última atualização: 30 de dezembro de 2026
+                    </p>
+                </div>
+
+                <article class="privacy-card glass-card">
+                    <h2>1. Sobre o Aplicativo</h2>
+                    <p>
+                        O <strong>InvestCadastro</strong> é um aplicativo desktop para Windows desenvolvido por
+                        <strong>Vini Soares</strong> para automação da classificação fiscal de planilhas de produtos
+                        (ICMS-PB, FUNCEP e Reforma Tributária CBS/IBS). Esta Política de Privacidade explica de forma
+                        transparente quais dados são acessados, como são utilizados, armazenados e protegidos,
+                        especialmente quando o usuário opta por conectar sua conta do <strong>Google Drive</strong>
+                        para backup automático.
+                    </p>
+
+                    <h2>2. Dados do Google Acessados e Escopo Utilizado</h2>
+                    <p>
+                        A integração com o Google Drive é <strong>totalmente opcional</strong> e ativada somente
+                        mediante autorização explícita do usuário via protocolo <strong>OAuth 2.0 com PKCE</strong>.
+                        O aplicativo solicita exclusivamente o escopo mínimo não sensível:
+                    </p>
+                    <ul>
+                        <li>
+                            <code>https://www.googleapis.com/auth/drive.file</code> — permite criar e gerenciar
+                            <strong>apenas</strong> a pasta dedicada <code>InvestCadastro Backups</code> e os
+                            arquivos de backup (<code>.zip</code>) criados pelo próprio aplicativo.
+                        </li>
+                    </ul>
+                    <p>
+                        O InvestCadastro <strong>não solicita e não possui acesso</strong> para ler, listar,
+                        editar ou excluir quaisquer outros arquivos, pastas, e-mails ou dados pessoais existentes
+                        no Google Drive ou na conta Google do usuário.
+                    </p>
+
+                    <h2>3. Finalidade do Uso das Informações</h2>
+                    <p>Os dados e permissões do Google Drive são utilizados exclusivamente para:</p>
+                    <ul>
+                        <li>
+                            Criar a pasta <code>InvestCadastro Backups</code> no Google Drive do próprio usuário;
+                        </li>
+                        <li>
+                            Enviar automaticamente pacotes de backup (<code>backup_InvestCadastro_YYYYMMDD_HHMMSS.zip</code>)
+                            contendo os bancos de dados locais do aplicativo (histórico de decisões fiscais, bases de
+                            regras locais e layouts configurados) quando o usuário realiza um backup manual ou
+                            preventivo antes de atualizações de regras fiscais;
+                        </li>
+                        <li>
+                            Realizar a rotação automática mantendo apenas os backups mais recentes (padrão: últimos 5)
+                            na pasta criada pelo aplicativo;
+                        </li>
+                        <li>
+                            Listar e baixar os pacotes de backup criados pelo aplicativo exclusivamente quando o
+                            usuário aciona a função <em>Restaurar Drive</em>, validando a integridade via SHA-256;
+                        </li>
+                        <li>
+                            Exibir o endereço de e-mail da conta Google conectada na tela de Configurações para que o
+                            usuário identifique facilmente qual conta está vinculada.
+                        </li>
+                    </ul>
+
+                    <h2>4. Armazenamento, Segurança e Processamento Local</h2>
+                    <p>
+                        Todo o processamento de planilhas e bancos de dados ocorre <strong>localmente no computador
+                        Windows do usuário</strong> (na pasta <code>%LOCALAPPDATA%\InvestCadastro\</code>).
+                    </p>
+                    <ul>
+                        <li>
+                            Os tokens OAuth (<code>access_token</code> e <code>refresh_token</code>) são armazenados
+                            exclusivamente no computador do usuário em arquivo criptografado via
+                            <strong>Windows DPAPI</strong> (<code>gdrive_token.enc</code>), vinculado à conta Windows
+                            e à máquina local;
+                        </li>
+                        <li>
+                            Tokens e credenciais são mascarados automaticamente em todos os arquivos de log;
+                        </li>
+                        <li>
+                            <strong>Nenhum arquivo, planilha ou dado do Google Drive do usuário é enviado, copiado ou
+                            armazenado em servidores do desenvolvedor.</strong> A comunicação ocorre diretamente entre
+                            o aplicativo no computador do cliente e os servidores oficiais da Google API via HTTPS.
+                        </li>
+                    </ul>
+
+                    <h2>5. Compartilhamento, Transferência e Retenção de Dados</h2>
+                    <p>
+                        O InvestCadastro <strong>não vende, não aluga, não compartilha e não transfere</strong> dados
+                        obtidos das APIs do Google para terceiros, redes de publicidade, corretores de dados ou
+                        modelos de inteligência artificial externos.
+                    </p>
+                    <p>
+                        Os pacotes de backup permanecem armazenados exclusivamente na conta Google Drive do próprio
+                        usuário e na máquina local, sob seu total controle de retenção e exclusão.
+                    </p>
+
+                    <h2>6. Conformidade com a Política de Dados do Usuário das APIs do Google (Limited Use)</h2>
+                    <p>
+                        O uso e a transferência pelo InvestCadastro para qualquer outro aplicativo de informações
+                        recebidas das APIs do Google seguem integralmente a
+                        <a href="https://developers.google.com/terms/api-services-user-data-policy" target="_blank" rel="noopener noreferrer">
+                            Política de Dados do Usuário dos Serviços de API do Google (Google API Services User Data Policy)
+                        </a>, incluindo todos os requisitos de <strong>Uso Limitado (Limited Use)</strong>.
+                    </p>
+                    <p class="privacy-note">
+                        <em>
+                            InvestCadastro's use and transfer to any other app of information received from Google APIs
+                            will adhere to the Google API Services User Data Policy, including the Limited Use requirements.
+                        </em>
+                    </p>
+
+                    <h2>7. Revogação de Acesso e Exclusão de Dados</h2>
+                    <p>O usuário pode revogar o acesso e excluir seus dados a qualquer momento:</p>
+                    <ul>
+                        <li>
+                            Diretamente no aplicativo, acessando <strong>Configurações → Google Drive → Desconectar</strong>
+                            (o aplicativo revoga o token junto ao Google e exclui o arquivo local criptografado
+                            <code>gdrive_token.enc</code>);
+                        </li>
+                        <li>
+                            Pela página de permissões da conta Google em
+                            <a href="https://myaccount.google.com/permissions" target="_blank" rel="noopener noreferrer">
+                                myaccount.google.com/permissions
+                            </a>;
+                        </li>
+                        <li>
+                            Excluindo manualmente a pasta <code>InvestCadastro Backups</code> diretamente no Google Drive
+                            e a pasta local <code>%LOCALAPPDATA%\InvestCadastro\</code> no Windows.
+                        </li>
+                    </ul>
+
+                    <h2>8. Contato</h2>
+                    <p>
+                        Em caso de dúvidas, solicitações sobre privacidade ou suporte técnico relacionado ao
+                        InvestCadastro, entre em contato pelo e-mail:
+                        <a href="mailto:viniciussoaresti@gmail.com">viniciussoaresti@gmail.com</a>.
+                    </p>
+
+                    <div class="privacy-actions">
+                        <a href="index.html" class="btn btn-outline">
+                            <i class="fas fa-arrow-left"></i> Voltar ao Portfólio
+                        </a>
+                    </div>
+                </article>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <p>&copy; 2026 — Vini Soares. Feito com tokens 🤖 e engenharia de prompt 🤓.</p>
+        <p class="footer-clients">
+            Para clientes: <a href="privacidade.html">Política de Privacidade (InvestCadastro)</a>
+        </p>
+    </footer>
+
+</body>
+</html>
