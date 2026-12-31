@@ -1,0 +1,98 @@
+# Deploy do site estático para o GitHub Pages usando o runner self-hosted (Windows).
+# Substitui o "pages-build-deployment" padrão (Settings > Pages > Source = "GitHub Actions").
+name: Deploy GitHub Pages (self-hosted)
+
+on:
+  push:
+    branches:
+      - master
+  workflow_dispatch:
+
+# Permissões mínimas exigidas pelo deploy do Pages.
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+# Apenas um deploy por vez; não cancela um deploy em andamento.
+concurrency:
+  group: pages
+  cancel-in-progress: false
+
+jobs:
+  build:
+    name: build
+    runs-on: [self-hosted, Windows]
+    timeout-minutes: 10
+    defaults:
+      run:
+        shell: powershell
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+        timeout-minutes: 3
+
+      - name: Configure Pages
+        uses: actions/configure-pages@v5
+        timeout-minutes: 2
+
+      - name: Montar _site (sem Jekyll)
+        timeout-minutes: 2
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $site = Join-Path $env:RUNNER_TEMP '_site'
+          if (Test-Path $site) { Remove-Item $site -Recurse -Force }
+          New-Item -ItemType Directory -Path $site | Out-Null
+
+          # Somente o que deve ser publicado (README.md, LICENSE e .github ficam de fora).
+          $itens = @('index.html', 'privacidade.html', 'css', 'js', 'assets')
+          foreach ($item in $itens) {
+            if (-not (Test-Path $item)) { throw "Item obrigatório não encontrado: $item" }
+            Copy-Item -Path $item -Destination $site -Recurse -Force
+          }
+
+          # Desativa o processamento Jekyll no Pages.
+          New-Item -ItemType File -Path (Join-Path $site '.nojekyll') -Force | Out-Null
+
+          Get-ChildItem $site -Recurse -Force -File |
+            ForEach-Object { $_.FullName.Substring($site.Length + 1) }
+
+      # Equivalente ao actions/upload-pages-artifact, sem depender de bash
+      # (no Windows o bash do PATH pode ser o WSL e quebrar os caminhos).
+      - name: Empacotar artifact.tar
+        timeout-minutes: 2
+        run: |
+          $ErrorActionPreference = 'Stop'
+          $site = Join-Path $env:RUNNER_TEMP '_site'
+          $tarFile = Join-Path $env:RUNNER_TEMP 'artifact.tar'
+          if (Test-Path $tarFile) { Remove-Item $tarFile -Force }
+
+          & "$env:SystemRoot\System32\tar.exe" -cf $tarFile -C $site .
+          if ($LASTEXITCODE -ne 0) { throw "tar.exe falhou (exit code $LASTEXITCODE)" }
+
+          $tamanhoKb = [math]::Round((Get-Item $tarFile).Length / 1KB, 1)
+          Write-Host "artifact.tar gerado: $tamanhoKb KB"
+
+      - name: Upload do artifact do Pages
+        uses: actions/upload-artifact@v4
+        timeout-minutes: 3
+        with:
+          name: github-pages
+          path: ${{ runner.temp }}/artifact.tar
+          retention-days: 1
+          if-no-files-found: error
+
+  deploy:
+    name: deploy
+    needs: build
+    runs-on: [self-hosted, Windows]
+    timeout-minutes: 15
+    environment:
+      name: github-pages
+      url: ${{ steps.deployment.outputs.page_url }}
+    steps:
+      - name: Deploy no GitHub Pages
+        id: deployment
+        uses: actions/deploy-pages@v4
+        with:
+          timeout: 600000 # 10 min (ms) aguardando a publicação antes de falhar
